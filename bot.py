@@ -10,8 +10,16 @@ from telegram.ext import (
 )
 
 # ================= CONFIG =================
-BOT_TOKEN = os.getenv("BOT_TOKEN")                 # set in Railway
-OWNER_CHAT_ID = int(os.getenv("OWNER_CHAT_ID"))    # group chat id (-100...)
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+OWNER_CHAT_ID_RAW = os.getenv("OWNER_CHAT_ID")
+
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is not set in environment variables")
+
+if not OWNER_CHAT_ID_RAW:
+    raise RuntimeError("OWNER_CHAT_ID is not set in environment variables")
+
+OWNER_CHAT_ID = int(OWNER_CHAT_ID_RAW)
 
 # ================= STORAGE =================
 user_orders = {}
